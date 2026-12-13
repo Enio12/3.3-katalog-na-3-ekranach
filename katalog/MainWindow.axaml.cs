@@ -1,11 +1,86 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Text;
 using Avalonia.Controls;
+using Avalonia.Interactivity;
 
 namespace katalog;
 
 public partial class MainWindow : Window
 {
+    private const string DataFilePath = "dane/pozycje.txt";
+    private readonly List<CatalogItem> _items = new();
+    private object? _listScreenContent;
+
     public MainWindow()
     {
         InitializeComponent();
+        _listScreenContent = ScreenHost.Content;
+        LoadItems();
+    }
+
+    public void ShowListScreen()
+    {
+        ScreenHost.Content = _listScreenContent;
+        LoadItems();
+    }
+
+    private void LoadItems()
+    {
+        _items.Clear();
+        ItemsList.Items.Clear();
+
+        if (!File.Exists(DataFilePath))
+        {
+            StatusText.Text = "Brak pliku dane/pozycje.txt.";
+            return;
+        }
+
+        foreach (string line in File.ReadAllLines(DataFilePath, Encoding.UTF8))
+        {
+            AddParsedLine(line);
+        }
+
+        StatusText.Text = $"Wczytano pozycji: {_items.Count}";
+    }
+
+    private void AddParsedLine(string line)
+    {
+        if (string.IsNullOrWhiteSpace(line))
+        {
+            return;
+        }
+
+        string[] parts = line.Split(';');
+        if (parts.Length != 3)
+        {
+            return;
+        }
+
+        if (!int.TryParse(parts[1], out int year) || !int.TryParse(parts[2], out int rating))
+        {
+            return;
+        }
+
+        var item = new CatalogItem(parts[0].Trim(), year, rating);
+        _items.Add(item);
+        ItemsList.Items.Add(item.ToString());
+    }
+
+    private void OnDetailsClick(object? sender, RoutedEventArgs e)
+    {
+        if (ItemsList.SelectedIndex < 0)
+        {
+            StatusText.Text = "Wybierz pozycję z listy.";
+            return;
+        }
+
+        StatusText.Text = "Ekran szczegółów nie jest jeszcze gotowy.";
+    }
+
+    private void OnAddClick(object? sender, RoutedEventArgs e)
+    {
+        StatusText.Text = "Formularz dodawania nie jest jeszcze gotowy.";
     }
 }

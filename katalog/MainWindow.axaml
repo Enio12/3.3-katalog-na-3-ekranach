@@ -2,8 +2,19 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        mc:Ignorable="d" d:DesignWidth="600" d:DesignHeight="450"
         x:Class="katalog.MainWindow"
-        Title="katalog">
-    Welcome to Avalonia!
+        Title="Katalog"
+        Width="600" Height="450">
+    <ContentControl Name="ScreenHost">
+        <StackPanel Margin="20" Spacing="12">
+            <TextBlock Text="Katalog zbiorów" FontSize="22" FontWeight="Bold" />
+            <ListBox Name="ItemsList" Height="250" />
+            <StackPanel Orientation="Horizontal" Spacing="8">
+                <Button Name="DetailsButton" Click="OnDetailsClick">Szczegóły</Button>
+                <Button Name="AddButton" Click="OnAddClick">Dodaj pozycję</Button>
+            </StackPanel>
+            <TextBlock Name="StatusText" Foreground="Gray" />
+        </StackPanel>
+    </ContentControl>
 </Window>
