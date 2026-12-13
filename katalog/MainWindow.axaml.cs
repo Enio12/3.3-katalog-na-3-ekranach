@@ -70,13 +70,14 @@ public partial class MainWindow : Window
 
     private void OnDetailsClick(object? sender, RoutedEventArgs e)
     {
-        if (ItemsList.SelectedIndex < 0)
+        if (ItemsList.SelectedIndex < 0 || ItemsList.SelectedIndex >= _items.Count)
         {
             StatusText.Text = "Wybierz pozycję z listy.";
             return;
         }
 
-        StatusText.Text = "Ekran szczegółów nie jest jeszcze gotowy.";
+        CatalogItem selectedItem = _items[ItemsList.SelectedIndex];
+        ScreenHost.Content = new ItemDetailsView(selectedItem, ShowListScreen);
     }
 
     private void OnAddClick(object? sender, RoutedEventArgs e)

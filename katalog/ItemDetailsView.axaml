@@ -1,0 +1,25 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="600" d:DesignHeight="450"
+             x:Class="katalog.ItemDetailsView">
+    <StackPanel Margin="20" Spacing="12">
+        <TextBlock Text="Szczegóły pozycji" FontSize="22" FontWeight="Bold" />
+        <Border BorderBrush="Gray" BorderThickness="1" CornerRadius="4" Padding="16">
+            <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto">
+                <TextBlock Grid.Row="0" Grid.Column="0" Text="Tytuł:" FontWeight="SemiBold" Foreground="Gray" Margin="0,0,16,10" />
+                <TextBlock Grid.Row="0" Grid.Column="1" Name="TitleText" TextWrapping="Wrap" Margin="0,0,0,10" />
+
+                <TextBlock Grid.Row="1" Grid.Column="0" Text="Rok:" FontWeight="SemiBold" Foreground="Gray" Margin="0,0,16,10" />
+                <TextBlock Grid.Row="1" Grid.Column="1" Name="YearText" Margin="0,0,0,10" />
+
+                <TextBlock Grid.Row="2" Grid.Column="0" Text="Ocena:" FontWeight="SemiBold" Foreground="Gray" Margin="0,0,16,0" />
+                <TextBlock Grid.Row="2" Grid.Column="1" Name="RatingText" />
+            </Grid>
+        </Border>
+        <StackPanel Orientation="Horizontal" Spacing="8">
+            <Button Name="BackButton" Click="OnBackClick">Powrót</Button>
+        </StackPanel>
+    </StackPanel>
+</UserControl>
