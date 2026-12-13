@@ -82,6 +82,6 @@ public partial class MainWindow : Window
 
     private void OnAddClick(object? sender, RoutedEventArgs e)
     {
-        StatusText.Text = "Formularz dodawania nie jest jeszcze gotowy.";
+        ScreenHost.Content = new AddItemView(DataFilePath, ShowListScreen);
     }
 }

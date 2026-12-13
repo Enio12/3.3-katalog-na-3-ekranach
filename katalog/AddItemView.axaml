@@ -1,0 +1,27 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="600" d:DesignHeight="450"
+             x:Class="katalog.AddItemView">
+    <StackPanel Margin="20" Spacing="12">
+        <TextBlock Text="Dodaj pozycję" FontSize="22" FontWeight="Bold" />
+        <Border BorderBrush="Gray" BorderThickness="1" CornerRadius="4" Padding="16">
+            <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto">
+                <TextBlock Grid.Row="0" Grid.Column="0" Text="Tytuł:" VerticalAlignment="Center" FontWeight="SemiBold" Foreground="Gray" Margin="0,0,16,10" />
+                <TextBox Grid.Row="0" Grid.Column="1" Name="TitleInput" Watermark="Wpisz tytuł" Margin="0,0,0,10" />
+
+                <TextBlock Grid.Row="1" Grid.Column="0" Text="Rok:" VerticalAlignment="Center" FontWeight="SemiBold" Foreground="Gray" Margin="0,0,16,10" />
+                <TextBox Grid.Row="1" Grid.Column="1" Name="YearInput" Watermark="np. 2024" Margin="0,0,0,10" />
+
+                <TextBlock Grid.Row="2" Grid.Column="0" Text="Ocena (1-10):" VerticalAlignment="Center" FontWeight="SemiBold" Foreground="Gray" Margin="0,0,16,0" />
+                <TextBox Grid.Row="2" Grid.Column="1" Name="RatingInput" Watermark="1-10" />
+            </Grid>
+        </Border>
+        <TextBlock Name="ErrorText" Foreground="Red" TextWrapping="Wrap" />
+        <StackPanel Orientation="Horizontal" Spacing="8">
+            <Button Name="SaveButton" Click="OnSaveClick">Zapisz</Button>
+            <Button Name="CancelButton" Click="OnCancelClick">Anuluj</Button>
+        </StackPanel>
+    </StackPanel>
+</UserControl>
