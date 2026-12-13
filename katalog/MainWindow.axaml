@@ -9,11 +9,13 @@
     <ContentControl Name="ScreenHost">
         <StackPanel Margin="20" Spacing="12">
             <TextBlock Text="Katalog zbiorów" FontSize="22" FontWeight="Bold" />
-            <ListBox Name="ItemsList" Height="250" />
+            <ListBox Name="ItemsList" Height="210" />
             <StackPanel Orientation="Horizontal" Spacing="8">
                 <Button Name="DetailsButton" Click="OnDetailsClick">Szczegóły</Button>
                 <Button Name="AddButton" Click="OnAddClick">Dodaj pozycję</Button>
             </StackPanel>
+            <Button Click="OnCountClick">Policz</Button>
+            <TextBlock Name="CountText" />
             <TextBlock Name="StatusText" Foreground="Gray" />
         </StackPanel>
     </ContentControl>
